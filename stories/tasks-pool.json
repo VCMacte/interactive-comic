@@ -6394,6 +6394,809 @@
    "hintAudio": "98308763"
   }
  ],
+ "minecraft|logic|10|chorus": [
+  {
+   "type": "oddOneOut",
+   "question": "Что здесь лишнее: красный, жёлтый или круглый?",
+   "hint": "Подумай: два из них — это цвета. А третий?",
+   "choices": [
+    {
+     "label": "Круглый",
+     "keywords": [
+      "круглый"
+     ],
+     "correct": true
+    },
+    {
+     "label": "Красный",
+     "keywords": [
+      "красный"
+     ],
+     "correct": false
+    },
+    {
+     "label": "Жёлтый",
+     "keywords": [
+      "жёлтый"
+     ],
+     "correct": false
+    }
+   ],
+   "audio": "c626987d",
+   "hintAudio": "fc4514f9"
+  },
+  {
+   "type": "oddOneOut",
+   "question": "Что здесь лишнее: птица, бабочка или корова?",
+   "hint": "Подумай: два из них — это те, кто летает. А третий?",
+   "choices": [
+    {
+     "label": "Птица",
+     "keywords": [
+      "птица"
+     ],
+     "correct": false
+    },
+    {
+     "label": "Бабочка",
+     "keywords": [
+      "бабочка"
+     ],
+     "correct": false
+    },
+    {
+     "label": "Корова",
+     "keywords": [
+      "корова"
+     ],
+     "correct": true
+    }
+   ],
+   "audio": "7da8ec32",
+   "hintAudio": "3af14266"
+  },
+  {
+   "type": "oddOneOut",
+   "question": "Что здесь лишнее: слива, груша или молоток?",
+   "hint": "Подумай: два из них — это фрукты. А третий?",
+   "choices": [
+    {
+     "label": "Молоток",
+     "keywords": [
+      "молоток"
+     ],
+     "correct": true
+    },
+    {
+     "label": "Груша",
+     "keywords": [
+      "груша"
+     ],
+     "correct": false
+    },
+    {
+     "label": "Слива",
+     "keywords": [
+      "слива"
+     ],
+     "correct": false
+    }
+   ],
+   "audio": "eaa91669",
+   "hintAudio": "a78a4162"
+  },
+  {
+   "type": "oddOneOut",
+   "question": "Что здесь лишнее: фонарь, свеча или хлеб?",
+   "hint": "Подумай: два из них — это то, что светит. А третий?",
+   "choices": [
+    {
+     "label": "Фонарь",
+     "keywords": [
+      "фонарь"
+     ],
+     "correct": false
+    },
+    {
+     "label": "Хлеб",
+     "keywords": [
+      "хлеб"
+     ],
+     "correct": true
+    },
+    {
+     "label": "Свеча",
+     "keywords": [
+      "свеча"
+     ],
+     "correct": false
+    }
+   ],
+   "audio": "66089ab6",
+   "hintAudio": "904778b3"
+  },
+  {
+   "type": "oddOneOut",
+   "question": "Что здесь лишнее: яблоко, груша или молоток?",
+   "hint": "Подумай: два из них — это фрукты. А третий?",
+   "choices": [
+    {
+     "label": "Яблоко",
+     "keywords": [
+      "яблоко"
+     ],
+     "correct": false
+    },
+    {
+     "label": "Груша",
+     "keywords": [
+      "груша"
+     ],
+     "correct": false
+    },
+    {
+     "label": "Молоток",
+     "keywords": [
+      "молоток"
+     ],
+     "correct": true
+    }
+   ],
+   "audio": "625c1b86",
+   "hintAudio": "a78a4162"
+  },
+  {
+   "type": "pattern",
+   "question": "Что дальше: камень, фрукт, камень, фрукт, а потом?",
+   "hint": "Они идут по очереди. После «фрукт» снова начинается тот же порядок.",
+   "choices": [
+    {
+     "label": "Фрукт",
+     "keywords": [
+      "фрукт"
+     ],
+     "correct": false
+    },
+    {
+     "label": "Камень",
+     "keywords": [
+      "камень"
+     ],
+     "correct": true
+    },
+    {
+     "label": "Ветка",
+     "keywords": [
+      "ветка"
+     ],
+     "correct": false
+    }
+   ],
+   "audio": "47926a2b",
+   "hintAudio": "7bae1976"
+  },
+  {
+   "type": "pattern",
+   "question": "Что дальше: ветка, камень, ветка, камень, а потом?",
+   "hint": "Они идут по очереди. После «камень» снова начинается тот же порядок.",
+   "choices": [
+    {
+     "label": "Ветка",
+     "keywords": [
+      "ветка"
+     ],
+     "correct": true
+    },
+    {
+     "label": "Камень",
+     "keywords": [
+      "камень"
+     ],
+     "correct": false
+    },
+    {
+     "label": "Мешок",
+     "keywords": [
+      "мешок"
+     ],
+     "correct": false
+    }
+   ],
+   "audio": "b2a5e59b",
+   "hintAudio": "5de94b29"
+  },
+  {
+   "type": "pattern",
+   "question": "Что дальше: мешок, ветка, мешок, ветка, а потом?",
+   "hint": "Они идут по очереди. После «ветка» снова начинается тот же порядок.",
+   "choices": [
+    {
+     "label": "Мешок",
+     "keywords": [
+      "мешок"
+     ],
+     "correct": true
+    },
+    {
+     "label": "Камень",
+     "keywords": [
+      "камень"
+     ],
+     "correct": false
+    },
+    {
+     "label": "Ветка",
+     "keywords": [
+      "ветка"
+     ],
+     "correct": false
+    }
+   ],
+   "audio": "fd57c6ed",
+   "hintAudio": "6df8ab98"
+  },
+  {
+   "type": "pattern",
+   "question": "Что дальше: крыло, фрукт, крыло, фрукт, а потом?",
+   "hint": "Они идут по очереди. После «фрукт» снова начинается тот же порядок.",
+   "choices": [
+    {
+     "label": "Крыло",
+     "keywords": [
+      "крыло"
+     ],
+     "correct": true
+    },
+    {
+     "label": "Камень",
+     "keywords": [
+      "камень"
+     ],
+     "correct": false
+    },
+    {
+     "label": "Фрукт",
+     "keywords": [
+      "фрукт"
+     ],
+     "correct": false
+    }
+   ],
+   "audio": "e55cd519",
+   "hintAudio": "7bae1976"
+  },
+  {
+   "type": "pattern",
+   "question": "Что дальше: ветка, крыло, ветка, крыло, а потом?",
+   "hint": "Они идут по очереди. После «крыло» снова начинается тот же порядок.",
+   "choices": [
+    {
+     "label": "Фрукт",
+     "keywords": [
+      "фрукт"
+     ],
+     "correct": false
+    },
+    {
+     "label": "Крыло",
+     "keywords": [
+      "крыло"
+     ],
+     "correct": false
+    },
+    {
+     "label": "Ветка",
+     "keywords": [
+      "ветка"
+     ],
+     "correct": true
+    }
+   ],
+   "audio": "87d328fd",
+   "hintAudio": "d0a69175"
+  }
+ ],
+ "minecraft|math|15|chorus|wide": [
+  {
+   "type": "next",
+   "question": "Какое число идёт после четырнадцати?",
+   "hint": "Посчитай по порядку: тринадцать, четырнадцать, а дальше?",
+   "choices": [
+    {
+     "label": "Десять",
+     "keywords": [
+      "десять",
+      "10"
+     ],
+     "correct": false
+    },
+    {
+     "label": "Пятнадцать",
+     "keywords": [
+      "пятнадцать",
+      "15"
+     ],
+     "correct": true
+    },
+    {
+     "label": "Тринадцать",
+     "keywords": [
+      "тринадцать",
+      "13"
+     ],
+     "correct": false
+    }
+   ],
+   "audio": "89c1fad8",
+   "hintAudio": "7b3c9836"
+  },
+  {
+   "type": "next",
+   "question": "Какое число идёт после десяти?",
+   "hint": "Посчитай по порядку: девять, десять, а дальше?",
+   "choices": [
+    {
+     "label": "Девять",
+     "keywords": [
+      "девять",
+      "9"
+     ],
+     "correct": false
+    },
+    {
+     "label": "Тринадцать",
+     "keywords": [
+      "тринадцать",
+      "13"
+     ],
+     "correct": false
+    },
+    {
+     "label": "Одиннадцать",
+     "keywords": [
+      "одиннадцать",
+      "11"
+     ],
+     "correct": true
+    }
+   ],
+   "audio": "330b06db",
+   "hintAudio": "dbb03598"
+  },
+  {
+   "type": "next",
+   "question": "Какое число идёт после одиннадцати?",
+   "hint": "Посчитай по порядку: десять, одиннадцать, а дальше?",
+   "choices": [
+    {
+     "label": "Десять",
+     "keywords": [
+      "десять",
+      "10"
+     ],
+     "correct": false
+    },
+    {
+     "label": "Четырнадцать",
+     "keywords": [
+      "четырнадцать",
+      "14"
+     ],
+     "correct": false
+    },
+    {
+     "label": "Двенадцать",
+     "keywords": [
+      "двенадцать",
+      "12"
+     ],
+     "correct": true
+    }
+   ],
+   "audio": "a7c061de",
+   "hintAudio": "8a76bdc4"
+  },
+  {
+   "type": "next",
+   "question": "Какое число идёт после одного?",
+   "hint": "Посчитай по порядку: ноль, один, а дальше?",
+   "choices": [
+    {
+     "label": "Два",
+     "keywords": [
+      "два",
+      "2"
+     ],
+     "correct": true
+    },
+    {
+     "label": "Шесть",
+     "keywords": [
+      "шесть",
+      "6"
+     ],
+     "correct": false
+    },
+    {
+     "label": "Ноль",
+     "keywords": [
+      "ноль",
+      "0"
+     ],
+     "correct": false
+    }
+   ],
+   "audio": "f082306c",
+   "hintAudio": "87cb7cfa"
+  },
+  {
+   "type": "next",
+   "question": "Какое число идёт после двенадцати?",
+   "hint": "Посчитай по порядку: одиннадцать, двенадцать, а дальше?",
+   "choices": [
+    {
+     "label": "Тринадцать",
+     "keywords": [
+      "тринадцать",
+      "13"
+     ],
+     "correct": true
+    },
+    {
+     "label": "Одиннадцать",
+     "keywords": [
+      "одиннадцать",
+      "11"
+     ],
+     "correct": false
+    },
+    {
+     "label": "Пятнадцать",
+     "keywords": [
+      "пятнадцать",
+      "15"
+     ],
+     "correct": false
+    }
+   ],
+   "audio": "1cdb6968",
+   "hintAudio": "8a2c6909"
+  }
+ ],
+ "minecraft|math|14|chorus|wide": [
+  {
+   "type": "addition",
+   "question": "Сколько будет семь фруктов и ещё пять фруктов?",
+   "hint": "Посчитаем вместе: семь фруктов, и прибавим ещё пять.",
+   "choices": [
+    {
+     "label": "Два",
+     "keywords": [
+      "два",
+      "2"
+     ],
+     "correct": false
+    },
+    {
+     "label": "Четырнадцать",
+     "keywords": [
+      "четырнадцать",
+      "14"
+     ],
+     "correct": false
+    },
+    {
+     "label": "Двенадцать",
+     "keywords": [
+      "двенадцать",
+      "12"
+     ],
+     "correct": true
+    }
+   ],
+   "audio": "72f0ef49",
+   "hintAudio": "65865fad"
+  },
+  {
+   "type": "addition",
+   "question": "Сколько будет семь фруктов и ещё один фрукт?",
+   "hint": "Посчитаем вместе: семь фруктов, и прибавим ещё один.",
+   "choices": [
+    {
+     "label": "Двенадцать",
+     "keywords": [
+      "двенадцать",
+      "12"
+     ],
+     "correct": false
+    },
+    {
+     "label": "Шесть",
+     "keywords": [
+      "шесть",
+      "6"
+     ],
+     "correct": false
+    },
+    {
+     "label": "Восемь",
+     "keywords": [
+      "восемь",
+      "8"
+     ],
+     "correct": true
+    }
+   ],
+   "audio": "319c88be",
+   "hintAudio": "2fba3856"
+  },
+  {
+   "type": "addition",
+   "question": "Сколько будет три фрукта и ещё пять фруктов?",
+   "hint": "Посчитаем вместе: три фрукта, и прибавим ещё пять.",
+   "choices": [
+    {
+     "label": "Восемь",
+     "keywords": [
+      "восемь",
+      "8"
+     ],
+     "correct": true
+    },
+    {
+     "label": "Тринадцать",
+     "keywords": [
+      "тринадцать",
+      "13"
+     ],
+     "correct": false
+    },
+    {
+     "label": "Три",
+     "keywords": [
+      "три",
+      "3"
+     ],
+     "correct": false
+    }
+   ],
+   "audio": "6019a753",
+   "hintAudio": "7839222f"
+  },
+  {
+   "type": "addition",
+   "question": "Сколько будет один фрукт и ещё шесть фруктов?",
+   "hint": "Посчитаем вместе: один фрукт, и прибавим ещё шесть.",
+   "choices": [
+    {
+     "label": "Один",
+     "keywords": [
+      "один",
+      "1"
+     ],
+     "correct": false
+    },
+    {
+     "label": "Семь",
+     "keywords": [
+      "семь",
+      "7"
+     ],
+     "correct": true
+    },
+    {
+     "label": "Десять",
+     "keywords": [
+      "десять",
+      "10"
+     ],
+     "correct": false
+    }
+   ],
+   "audio": "4c4c7b42",
+   "hintAudio": "0fa3562a"
+  },
+  {
+   "type": "addition",
+   "question": "Сколько будет три фрукта и ещё один фрукт?",
+   "hint": "Посчитаем вместе: три фрукта, и прибавим ещё один.",
+   "choices": [
+    {
+     "label": "Девять",
+     "keywords": [
+      "девять",
+      "9"
+     ],
+     "correct": false
+    },
+    {
+     "label": "Два",
+     "keywords": [
+      "два",
+      "2"
+     ],
+     "correct": false
+    },
+    {
+     "label": "Четыре",
+     "keywords": [
+      "четыре",
+      "4"
+     ],
+     "correct": true
+    }
+   ],
+   "audio": "a28f3a38",
+   "hintAudio": "96e82228"
+  }
+ ],
+ "minecraft|math|9|chorus|wide": [
+  {
+   "type": "subtraction",
+   "question": "Было пять фруктов, Стив упустил четыре фрукта. Сколько осталось?",
+   "hint": "Было пять, пропало четыре. Отними и скажи, сколько стало.",
+   "choices": [
+    {
+     "label": "Пять",
+     "keywords": [
+      "пять",
+      "5"
+     ],
+     "correct": false
+    },
+    {
+     "label": "Один",
+     "keywords": [
+      "один",
+      "1"
+     ],
+     "correct": true
+    },
+    {
+     "label": "Девять",
+     "keywords": [
+      "девять",
+      "9"
+     ],
+     "correct": false
+    }
+   ],
+   "audio": "62473305",
+   "hintAudio": "49a998d6"
+  },
+  {
+   "type": "subtraction",
+   "question": "Было шесть фруктов, Стив упустил один фрукт. Сколько осталось?",
+   "hint": "Было шесть, пропало один. Отними и скажи, сколько стало.",
+   "choices": [
+    {
+     "label": "Семь",
+     "keywords": [
+      "семь",
+      "7"
+     ],
+     "correct": false
+    },
+    {
+     "label": "Пять",
+     "keywords": [
+      "пять",
+      "5"
+     ],
+     "correct": true
+    },
+    {
+     "label": "Два",
+     "keywords": [
+      "два",
+      "2"
+     ],
+     "correct": false
+    }
+   ],
+   "audio": "a1c6ea56",
+   "hintAudio": "78716a49"
+  },
+  {
+   "type": "subtraction",
+   "question": "Было пять фруктов, Стив упустил три фрукта. Сколько осталось?",
+   "hint": "Было пять, пропало три. Отними и скажи, сколько стало.",
+   "choices": [
+    {
+     "label": "Восемь",
+     "keywords": [
+      "восемь",
+      "8"
+     ],
+     "correct": false
+    },
+    {
+     "label": "Два",
+     "keywords": [
+      "два",
+      "2"
+     ],
+     "correct": true
+    },
+    {
+     "label": "Ноль",
+     "keywords": [
+      "ноль",
+      "0"
+     ],
+     "correct": false
+    }
+   ],
+   "audio": "809d129f",
+   "hintAudio": "8f9a9a4c"
+  },
+  {
+   "type": "subtraction",
+   "question": "Было шесть фруктов, Стив упустил три фрукта. Сколько осталось?",
+   "hint": "Было шесть, пропало три. Отними и скажи, сколько стало.",
+   "choices": [
+    {
+     "label": "Три",
+     "keywords": [
+      "три",
+      "3"
+     ],
+     "correct": true
+    },
+    {
+     "label": "Ноль",
+     "keywords": [
+      "ноль",
+      "0"
+     ],
+     "correct": false
+    },
+    {
+     "label": "Девять",
+     "keywords": [
+      "девять",
+      "9"
+     ],
+     "correct": false
+    }
+   ],
+   "audio": "6bc78015",
+   "hintAudio": "9347c6da"
+  },
+  {
+   "type": "subtraction",
+   "question": "Было девять фруктов, Стив упустил два фрукта. Сколько осталось?",
+   "hint": "Было девять, пропало два. Отними и скажи, сколько стало.",
+   "choices": [
+    {
+     "label": "Пять",
+     "keywords": [
+      "пять",
+      "5"
+     ],
+     "correct": false
+    },
+    {
+     "label": "Семь",
+     "keywords": [
+      "семь",
+      "7"
+     ],
+     "correct": true
+    },
+    {
+     "label": "Девять",
+     "keywords": [
+      "девять",
+      "9"
+     ],
+     "correct": false
+    }
+   ],
+   "audio": "5b271619",
+   "hintAudio": "7e8afbe6"
+  }
+ ],
  "minecraft|math|10|nether": [
   {
    "type": "missing",

@@ -4653,4 +4653,147 @@ write('assets/mc/scarecrow.svg', scarecrow());
 write('assets/mc/scarecrow-ghost.svg', scarecrow({ ghost: true }));
 write('assets/mc/stone-pile.svg', stonePile());
 
+/* ---------------- двадцать третий день ---------------- */
+
+// Лиловый сад дальнего острова. Стебли темнее и холоднее фруктов:
+// на лиловой пустоте одноцветное дерево читалось пятном без веток.
+const CHORUS = {
+  stalk: { base: '#7b5596', dark: '#5c3e73', light: '#9670b0' },
+  fruit: '#c79be0', fruitDark: '#9a6cb8', fruitHi: '#ead6f6',
+};
+
+/**
+ * Лиловое дерево из кубиков: прямой ствол, ветки вбок и вверх, фрукты
+ * на концах. Фрукт светлее ствола — его ребёнок ищет глазами, и он же
+ * предмет счёта в сценах сада.
+ */
+function chorusTree(x, baseY, h, rand, s = B) {
+  const out = [];
+  const tips = [];
+  for (let r = 0; r < h; r++) out.push(block(x, baseY - s * (r + 1), CHORUS.stalk, rand, s));
+  tips.push([x, baseY - s * (h + 1)]);
+  // Ветки: от ствола на 1-2 блока вбок и вверх. Высоты веток разные,
+  // иначе дерево читается вешалкой.
+  for (const [at, dir, len, up] of [[0.45, -1, 2, 2], [0.7, 1, 2, 1], [0.3, 1, 1, 2]]) {
+    const y0 = baseY - s * Math.max(2, Math.round(h * at));
+    for (let c = 1; c <= len; c++) out.push(block(x + dir * s * c, y0, CHORUS.stalk, rand, s));
+    for (let u = 1; u <= up; u++) out.push(block(x + dir * s * len, y0 - s * u, CHORUS.stalk, rand, s));
+    tips.push([x + dir * s * len, y0 - s * (up + 1)]);
+  }
+  for (const [tx, ty] of tips) out.push(chorusFruit(tx + s * 0.1, ty + s * 0.1, s * 0.8));
+  return out.join('\n');
+}
+
+/** Один фрукт: кубик с бугорками и светлым бликом. */
+function chorusFruit(x, y, s) {
+  return [
+    `<rect x="${n(x)}" y="${n(y)}" width="${n(s)}" height="${n(s)}" fill="${CHORUS.fruit}"/>`,
+    `<rect x="${n(x)}" y="${n(y + s * 0.78)}" width="${n(s)}" height="${n(s * 0.22)}" fill="${CHORUS.fruitDark}"/>`,
+    `<rect x="${n(x + s * 0.8)}" y="${n(y)}" width="${n(s * 0.2)}" height="${n(s)}" fill="${CHORUS.fruitDark}"/>`,
+    `<rect x="${n(x + s * 0.18)}" y="${n(y + s * 0.16)}" width="${n(s * 0.24)}" height="${n(s * 0.24)}" fill="${CHORUS.fruitHi}"/>`,
+    `<rect x="${n(x + s * 0.5)}" y="${n(y + s * 0.46)}" width="${n(s * 0.16)}" height="${n(s * 0.16)}" fill="${CHORUS.fruitHi}"/>`,
+  ].join('');
+}
+
+/**
+ * Дальний остров с лиловым садом. Бледный камень того же острова со
+ * столбами, но без столбов: деревья стоят кулисами на 3 и 92% и одно
+ * пониже на 46%. Полоса 10…40% свободна под героев, 60…88% — под дракона
+ * или горку фруктов.
+ *
+ * Обрыв справа на 96% — тот же приём, что у `nearEndPillar`: дальше
+ * пустота, и кулисой здесь служит дерево, а не стена.
+ */
+function nearChorus(seed = 2301) {
+  const rand = rng(seed);
+  const out = [];
+  const brink = Math.round((W / B) * 0.96) * B;
+  for (let r = 0; GROUND + r * B < H; r++) {
+    const cut = brink - Math.min(r, 3) * B;
+    for (let c = 0; c * B < W; c++) {
+      if (c * B >= cut) continue;
+      out.push(block(c * B, GROUND + r * B, r === 0 ? P.estone : P.edeep, rand));
+    }
+    out.push(`<rect x="${n(cut - 10)}" y="${n(GROUND + r * B)}" width="10" height="${n(B)}" fill="#1a1024"/>`);
+  }
+  out.push(chorusTree(B * 1, GROUND, 8, rand));
+  out.push(chorusTree(Math.round((W / B) * 0.46) * B, GROUND, 4, rand, B * 0.8));
+  out.push(chorusTree(Math.round((W / B) * 0.91) * B, GROUND, 7, rand));
+  return svg(out.join('\n'));
+}
+
+/**
+ * Острова вдали, в пустоте: маленькие, висят сами по себе, на части —
+ * лиловые деревца. Слой векторный и в покраску не идёт: на крашеном
+ * острове со столбами кристаллы горели, а тут нужны мелкие чёткие
+ * деревья, которые нейросеть размывает.
+ *
+ * С флагом `towers` на острове справа вверху стоят лиловые башни — крючок
+ * серии. Они выше 56% высоты и правее 60% ширины: в чистой полосе.
+ */
+function farIsles(seed = 2311, { towers = false } = {}) {
+  const rand = rng(seed);
+  const out = [];
+  const pale = { base: '#9e9a76', dark: '#7d7a5c', light: '#b4b08a' };
+  const under = { base: '#4a4738', dark: '#38362a', light: '#5c5945' };
+  const s = B * 0.6;
+  const isle = (fx, fy, w, tree) => {
+    const x0 = Math.round(W * fx / s) * s;
+    const y0 = Math.round(H * fy / s) * s;
+    for (let c = 0; c < w; c++) {
+      out.push(block(x0 + c * s, y0, pale, rand, s));
+      const d = 1 + Math.floor(rand() * 2) + (c > 0 && c < w - 1 ? 1 : 0);
+      for (let r = 1; r <= d; r++) out.push(block(x0 + c * s, y0 + r * s, under, rand, s));
+    }
+    if (tree) out.push(chorusTree(x0 + s * Math.floor(w / 2), y0, 3, rand, s * 0.7));
+  };
+  isle(0.04, 0.3, 5, true);
+  isle(0.3, 0.16, 4, false);
+  isle(0.5, 0.08, 3, true);
+  isle(0.16, 0.6, 4, true);
+  isle(0.86, 0.66, 4, true);
+  if (towers) {
+    // Башни светлые, как камень острова, а не лиловые: лиловый в сериале —
+    // примета колдуна, и «лиловые башни» ребёнок принял бы за его город.
+    const PURPUR = { base: '#e4dcb0', dark: '#b9b087', light: '#f2ecca' };
+    isle(0.64, 0.44, 12, false);
+    const x0 = Math.round(W * 0.64 / s) * s;
+    const y0 = Math.round(H * 0.44 / s) * s;
+    // Башни в два блока шириной: в один они читались столбами острова,
+    // а не домами.
+    for (const [c, h] of [[0.5, 6], [3.5, 10], [6.5, 7], [9.5, 9]]) {
+      for (let r = 1; r <= h; r++) {
+        out.push(block(x0 + c * s, y0 - r * s, PURPUR, rand, s));
+        out.push(block(x0 + (c + 1) * s, y0 - r * s, PURPUR, rand, s));
+      }
+      // Окошки и зубцы: без них башня читается колонной.
+      for (let r = 2; r < h; r += 3) {
+        out.push(`<rect x="${n(x0 + c * s + s * 0.7)}" y="${n(y0 - (h - r + 1) * s + s * 0.2)}" width="${n(s * 0.6)}" height="${n(s * 0.7)}" fill="#2a1638"/>`);
+      }
+      for (const dx of [-0.2, 0.7, 1.6]) {
+        out.push(`<rect x="${n(x0 + (c + dx) * s)}" y="${n(y0 - (h + 0.5) * s)}" width="${n(s * 0.6)}" height="${n(s * 0.5)}" fill="${PURPUR.dark}"/>`);
+      }
+    }
+  } else {
+    isle(0.72, 0.22, 5, true);
+  }
+  return svg(out.join('\n'));
+}
+
+/**
+ * Горка лиловых фруктов — предмет счёта в сценах сада. Ставится правее
+ * 65% ширины, где текста нет.
+ */
+function fruitPile() {
+  const S = 60;
+  const at = [[0, 2], [1, 2], [2, 2], [3, 2], [0.5, 1], [1.5, 1], [2.5, 1], [1.5, 0]];
+  const body = at.map(([c, r]) => chorusFruit(c * S * 1.05, r * S * 1.02, S)).join('');
+  return charSvg(body, Math.round(4 * S * 1.05), Math.round(3 * S * 1.02), '.idle { animation: none }');
+}
+
+write('assets/mc/near-chorus.svg', nearChorus());
+write('assets/mc/far-isles.svg', farIsles());
+write('assets/mc/far-isles-towers.svg', farIsles(2311, { towers: true }));
+write('assets/mc/fruit-pile.svg', fruitPile());
+
 console.log('\nГотово.');

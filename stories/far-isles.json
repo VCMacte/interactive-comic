@@ -1,0 +1,445 @@
+{
+  "title": "Дальние острова",
+  "theme": "minecraft",
+  "voice": "hero",
+  "start": "frame",
+  "hook": "над пустотой — светлые башни чужого города",
+  "closes": [
+    "dragon-calls"
+  ],
+  "scenes": {
+    "frame": {
+      "bg": {
+        "near": "assets/mc/near-frame-lit.svg"
+      },
+      "cast": [
+        {
+          "src": "assets/mc/steve.svg",
+          "x": 24,
+          "y": 28,
+          "w": 8
+        },
+        {
+          "src": "assets/mc/alex.svg",
+          "x": 35,
+          "y": 28,
+          "w": 8
+        }
+      ],
+      "voice": "hero",
+      "text": "Утром Стив и Алекс спустились от библиотеки к рамке. Она так и стояла — чёрная и гладкая. Стив поправил мешок. «Дракон ждёт! Ну что, шагаем?»",
+      "prompt": "Шагнём сразу или сперва проверим мешки?",
+      "choices": [
+        {
+          "label": "Шагнуть в рамку",
+          "keywords": [
+            "шагнуть",
+            "шагнём",
+            "сразу",
+            "рамка",
+            "в рамку"
+          ],
+          "voice": "hero",
+          "say": "Стив зажмурился. «Раз, два… прыгаю!» Алекс шагнула следом.",
+          "dir": "forward",
+          "next": "pillars"
+        },
+        {
+          "label": "Проверить мешки",
+          "keywords": [
+            "проверить",
+            "проверим",
+            "мешки",
+            "мешок"
+          ],
+          "voice": "ally",
+          "say": "Алекс заглянула в мешки. «Еда есть, блоки есть, угольки есть. Пошли!» И они шагнули в рамку вместе.",
+          "dir": "forward",
+          "next": "pillars"
+        }
+      ]
+    },
+    "pillars": {
+      "bg": {
+        "sky": "assets/mc/sky-void.webp",
+        "stars": "assets/mc/stars-void.svg",
+        "near": "assets/mc/near-end-pillar-dark.svg"
+      },
+      "cast": [
+        {
+          "src": "assets/mc/steve.svg",
+          "x": 24,
+          "y": 28,
+          "w": 8
+        },
+        {
+          "src": "assets/mc/alex.svg",
+          "x": 34,
+          "y": 28,
+          "w": 8
+        },
+        {
+          "src": "assets/mc/dragon.svg",
+          "x": 62,
+          "y": 28,
+          "w": 26
+        }
+      ],
+      "voice": "ally",
+      "text": "Шаг — и они на острове со столбами. Стив угостил дракона яблоком. Алекс зажгла факел. «Тут я уже была, а дальше — нет!»",
+      "task": {
+        "kind": "logic",
+        "max": 10,
+        "types": [
+          "oddOneOut"
+        ],
+        "topic": "chorus"
+      },
+      "next": "ride"
+    },
+    "ride": {
+      "bg": {
+        "sky": "assets/mc/sky-void.webp",
+        "stars": "assets/mc/stars-void.svg",
+        "far": "assets/mc/far-isles.svg"
+      },
+      "cast": [
+        {
+          "src": "assets/mc/dragon.svg",
+          "x": 36,
+          "y": 46,
+          "w": 30
+        },
+        {
+          "src": "assets/mc/steve.svg",
+          "x": 40,
+          "y": 72,
+          "w": 3.6
+        },
+        {
+          "src": "assets/mc/alex.svg",
+          "x": 45.5,
+          "y": 72,
+          "w": 3.6
+        }
+      ],
+      "voice": "villain",
+      "text": "Дракон подставил крыло. «У деревни я вас не взял — там ветер. А тут ни ветра, ни облаков. Садитесь, не сдует!» Стив считал взмахи вслух.",
+      "task": {
+        "kind": "math",
+        "max": 15,
+        "types": [
+          "next"
+        ],
+        "topic": "chorus",
+        "spread": "wide"
+      },
+      "next": "void"
+    },
+    "void": {
+      "bg": {
+        "sky": "assets/mc/sky-void.webp",
+        "stars": "assets/mc/stars-void.svg",
+        "far": "assets/mc/far-isles.svg"
+      },
+      "cast": [
+        {
+          "src": "assets/mc/dragon.svg",
+          "x": 36,
+          "y": 46,
+          "w": 30
+        },
+        {
+          "src": "assets/mc/steve.svg",
+          "x": 40,
+          "y": 72,
+          "w": 3.6
+        },
+        {
+          "src": "assets/mc/alex.svg",
+          "x": 45.5,
+          "y": 72,
+          "w": 3.6
+        }
+      ],
+      "voice": "hero",
+      "text": "Под ними была одна пустота, и никакого дна! Стив вцепился дракону в шею. «Ой… А если упасть?»",
+      "prompt": "Посмотрим вниз или будем держаться крепче?",
+      "choices": [
+        {
+          "label": "Посмотреть вниз",
+          "keywords": [
+            "посмотреть",
+            "посмотрим",
+            "вниз"
+          ],
+          "dir": "forward",
+          "next": "down"
+        },
+        {
+          "label": "Держаться крепче",
+          "keywords": [
+            "держаться",
+            "держись",
+            "крепче",
+            "будем держаться"
+          ],
+          "voice": "ally",
+          "say": "Тут Алекс взяла его за руку. «Держись! Вон уже остров!»",
+          "dir": "forward",
+          "next": "land"
+        }
+      ]
+    },
+    "down": {
+      "bg": {
+        "sky": "assets/mc/sky-void.webp",
+        "stars": "assets/mc/stars-void.svg",
+        "far": "assets/mc/far-isles.svg"
+      },
+      "cast": [
+        {
+          "src": "assets/mc/dragon.svg",
+          "x": 36,
+          "y": 46,
+          "w": 30
+        },
+        {
+          "src": "assets/mc/steve.svg",
+          "x": 40,
+          "y": 72,
+          "w": 3.6
+        },
+        {
+          "src": "assets/mc/alex.svg",
+          "x": 45.5,
+          "y": 72,
+          "w": 3.6
+        }
+      ],
+      "voice": "villain",
+      "text": "Стив глянул вниз, и голова закружилась. Там не было ничего! Дракон оглянулся. «Вниз не смотри! Оттуда не возвращаются. Смотри вперёд!»",
+      "prompt": "Посмотрим вперёд?",
+      "choices": [
+        {
+          "label": "Смотреть вперёд",
+          "keywords": [
+            "смотреть",
+            "посмотрим",
+            "вперёд",
+            "да"
+          ],
+          "dir": "forward",
+          "next": "land"
+        }
+      ]
+    },
+    "land": {
+      "bg": {
+        "sky": "assets/mc/sky-void.webp",
+        "stars": "assets/mc/stars-void.svg",
+        "far": "assets/mc/far-isles.svg",
+        "near": "assets/mc/near-chorus.svg"
+      },
+      "cast": [
+        {
+          "src": "assets/mc/steve.svg",
+          "x": 14,
+          "y": 28,
+          "w": 8
+        },
+        {
+          "src": "assets/mc/alex.svg",
+          "x": 24,
+          "y": 28,
+          "w": 8
+        },
+        {
+          "src": "assets/mc/dragon.svg",
+          "x": 62,
+          "y": 28,
+          "w": 26
+        }
+      ],
+      "voice": "ally",
+      "text": "Дракон сел на дальний остров. Тут росли лиловые деревья из кубиков, а на ветках висели лиловые фрукты! Алекс ахнула. «Целый сад!»",
+      "prompt": "Сорвём фрукт или спросим дракона, что это за сад?",
+      "choices": [
+        {
+          "label": "Сорвать фрукт",
+          "keywords": [
+            "сорвать",
+            "сорвём",
+            "фрукт",
+            "фрукты"
+          ],
+          "dir": "forward",
+          "next": "jump"
+        },
+        {
+          "label": "Спросить дракона",
+          "keywords": [
+            "спросить",
+            "спросим",
+            "дракона",
+            "дракон",
+            "что это"
+          ],
+          "voice": "villain",
+          "say": "Дракон гордо поднял голову. «Это мой сад! Его никто не сажал, он вырос сам. Попробуй, сорви!»",
+          "dir": "forward",
+          "next": "jump"
+        }
+      ]
+    },
+    "jump": {
+      "bg": {
+        "sky": "assets/mc/sky-void.webp",
+        "stars": "assets/mc/stars-void.svg",
+        "far": "assets/mc/far-isles.svg",
+        "near": "assets/mc/near-chorus.svg"
+      },
+      "cast": [
+        {
+          "src": "assets/mc/alex.svg",
+          "x": 14,
+          "y": 28,
+          "w": 8
+        },
+        {
+          "src": "assets/mc/steve.svg",
+          "x": 30,
+          "y": 28,
+          "w": 8
+        },
+        {
+          "src": "assets/mc/dragon.svg",
+          "x": 62,
+          "y": 28,
+          "w": 26
+        }
+      ],
+      "voice": "villain",
+      "text": "Стив тронул фрукт — а тот прыг! То на ветку, то на камень. Дракон засмеялся. «Их не едят! Съешь — и сам прыгнешь, неизвестно куда!»",
+      "task": {
+        "kind": "logic",
+        "max": 10,
+        "types": [
+          "pattern"
+        ],
+        "topic": "chorus"
+      },
+      "next": "gather"
+    },
+    "gather": {
+      "bg": {
+        "sky": "assets/mc/sky-void.webp",
+        "stars": "assets/mc/stars-void.svg",
+        "far": "assets/mc/far-isles.svg",
+        "near": "assets/mc/near-chorus.svg"
+      },
+      "cast": [
+        {
+          "src": "assets/mc/steve.svg",
+          "x": 14,
+          "y": 28,
+          "w": 8
+        },
+        {
+          "src": "assets/mc/alex.svg",
+          "x": 26,
+          "y": 28,
+          "w": 8
+        },
+        {
+          "src": "assets/mc/fruit-pile.svg",
+          "x": 72,
+          "y": 28,
+          "w": 12
+        }
+      ],
+      "voice": "hero",
+      "text": "Ловить фрукты оказалось весело! Алекс трогала фрукт, он прыгал — и прямо в мешок к Стиву! «Покажу жителю! Считай!»",
+      "task": {
+        "kind": "math",
+        "max": 14,
+        "types": [
+          "addition"
+        ],
+        "topic": "chorus",
+        "spread": "wide"
+      },
+      "next": "bag"
+    },
+    "bag": {
+      "bg": {
+        "sky": "assets/mc/sky-void.webp",
+        "stars": "assets/mc/stars-void.svg",
+        "far": "assets/mc/far-isles.svg",
+        "near": "assets/mc/near-chorus.svg"
+      },
+      "cast": [
+        {
+          "src": "assets/mc/alex.svg",
+          "x": 14,
+          "y": 28,
+          "w": 8
+        },
+        {
+          "src": "assets/mc/steve.svg",
+          "x": 26,
+          "y": 28,
+          "w": 8
+        },
+        {
+          "src": "assets/mc/fruit-pile.svg",
+          "x": 72,
+          "y": 28,
+          "w": 12
+        }
+      ],
+      "voice": "ally",
+      "text": "Мешок задёргался — фрукты прыгали и там! Стив отвернулся, и они выскочили! Алекс схватила мешок. «Держу! Считай!»",
+      "task": {
+        "kind": "math",
+        "max": 9,
+        "types": [
+          "subtraction"
+        ],
+        "topic": "chorus",
+        "spread": "wide"
+      },
+      "next": "towers"
+    },
+    "towers": {
+      "bg": {
+        "sky": "assets/mc/sky-void.webp",
+        "stars": "assets/mc/stars-void.svg",
+        "far": "assets/mc/far-isles-towers.svg",
+        "near": "assets/mc/near-chorus.svg"
+      },
+      "cast": [
+        {
+          "src": "assets/mc/steve.svg",
+          "x": 14,
+          "y": 28,
+          "w": 8
+        },
+        {
+          "src": "assets/mc/alex.svg",
+          "x": 24,
+          "y": 28,
+          "w": 8
+        },
+        {
+          "src": "assets/mc/dragon.svg",
+          "x": 40,
+          "y": 28,
+          "w": 22
+        }
+      ],
+      "voice": "villain",
+      "text": "Мешок завязали покрепче. Стив глянул вдаль и застыл. Над пустотой поднимались высокие светлые башни! Дракон кивнул. «Это и есть чужой город! Отдохнём тут — и полетим туда!»"
+    }
+  }
+}

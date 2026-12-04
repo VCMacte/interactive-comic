@@ -4796,4 +4796,223 @@ write('assets/mc/far-isles.svg', farIsles());
 write('assets/mc/far-isles-towers.svg', farIsles(2311, { towers: true }));
 write('assets/mc/fruit-pile.svg', fruitPile());
 
+
+/* ---------------- двадцать четвёртый день ---------------- */
+
+// Пустой город. Камень башен тот же светлый, что у башен вдали в дне 23:
+// лиловый в сериале — примета колдуна, и город его цвета не носит.
+const CITY = {
+  wall: { base: '#e4dcb0', dark: '#b9b087', light: '#f2ecca' },
+  trim: { base: '#b9b087', dark: '#948c66', light: '#cfc69c' },
+  // Внутри темно, как ночью: тот же камень, но приглушённый.
+  dim: { base: '#3a372d', dark: '#2c2a22', light: '#464237' },
+  dimFloor: { base: '#2a2720', dark: '#201e18', light: '#343128' },
+  hole: '#0d0a10',
+};
+
+/**
+ * У подножия самой высокой башни. Башня слева, от 3 до 40% ширины, и
+ * уходит за верх кадра; дверь — тёмный проём на 16…23%, герои стоят
+ * прямо перед ней. Справа камень острова и пустота: там дракон и дальний
+ * план с остальными башнями.
+ */
+function nearCity(seed = 2401) {
+  const rand = rng(seed);
+  const out = [];
+  const brink = Math.round((W / B) * 0.96) * B;
+  for (let r = 0; GROUND + r * B < H; r++) {
+    const cut = brink - Math.min(r, 3) * B;
+    for (let c = 0; c * B < W; c++) {
+      if (c * B >= cut) continue;
+      out.push(block(c * B, GROUND + r * B, r === 0 ? P.estone : P.edeep, rand));
+    }
+    out.push(`<rect x="${n(cut - 10)}" y="${n(GROUND + r * B)}" width="10" height="${n(B)}" fill="#1a1024"/>`);
+  }
+  const c0 = 1, c1 = 13;
+  for (let r = 1; GROUND - r * B > -B; r++) {
+    for (let c = c0; c < c1; c++) {
+      const pal = (c === c0 || c === c1 - 1 || r % 6 === 0) ? CITY.trim : CITY.wall;
+      out.push(block(c * B, GROUND - r * B, pal, rand));
+    }
+  }
+  // Дверь: широкий тёмный проём в четыре блока высотой, с перемычкой.
+  const dx = 5 * B, dw = 3 * B, dh = 4 * B;
+  out.push(`<rect x="${n(dx)}" y="${n(GROUND - dh)}" width="${n(dw)}" height="${n(dh)}" fill="${CITY.hole}"/>`);
+  out.push(`<rect x="${n(dx - B * 0.3)}" y="${n(GROUND - dh - B * 0.4)}" width="${n(dw + B * 0.6)}" height="${n(B * 0.4)}" fill="${CITY.trim.dark}"/>`);
+  // Распахнутая створка слева от проёма.
+  out.push(`<rect x="${n(dx - B * 0.9)}" y="${n(GROUND - dh)}" width="${n(B * 0.6)}" height="${n(dh)}" fill="#8a7d5a"/>`);
+  // Окна — тёмные, ни в одном нет света.
+  for (const [c, r] of [[3, 7], [9, 7], [6, 10], [3, 13], [9, 13], [6, 16]]) {
+    out.push(`<rect x="${n(c * B + B * 0.2)}" y="${n(GROUND - r * B)}" width="${n(B * 0.9)}" height="${n(B * 1.4)}" fill="${CITY.hole}"/>`);
+  }
+  return svg(out.join('\n'));
+}
+
+/**
+ * Остальные башни города вдали, правее 44%: левую часть кадра закрывает
+ * ближняя башня. С флагом `ship` у верхушки самой высокой висит корабль —
+ * крючок серии. Он выше 30% высоты и правее 70% ширины: дракон в финале
+ * стоит на 44…66% и его не закрывает.
+ */
+function farCity(seed = 2411, { ship = false } = {}) {
+  const rand = rng(seed);
+  const out = [];
+  const s = B * 0.6;
+  const under = { base: '#4a4738', dark: '#38362a', light: '#5c5945' };
+  const pale = { base: '#c9c29c', dark: '#a39d7c', light: '#dcd6b2' };
+  const baseY = Math.round(H * 0.62 / s) * s;
+  const x0 = Math.round(W * 0.44 / s) * s;
+  const cols = Math.round(W * 0.5 / s);
+  for (let c = 0; c < cols; c++) {
+    out.push(block(x0 + c * s, baseY, pale, rand, s));
+    const d = 1 + Math.floor(rand() * 2) + (c > 1 && c < cols - 2 ? 1 : 0);
+    for (let r = 1; r <= d; r++) out.push(block(x0 + c * s, baseY + r * s, under, rand, s));
+  }
+  // Самая высокая башня — на 69% ширины. С кораблём справа от неё нужно
+  // место, поэтому соседняя уезжает левее.
+  const towers = [[1, 8], [5, 13], [10, 9], [15, 16], [ship ? 25 : 20, 11], [ship ? 29 : 25, 7]];
+  let top = null;
+  for (const [c, h] of towers) {
+    for (let r = 1; r <= h; r++) {
+      for (let k = 0; k < 2; k++) out.push(block(x0 + (c + k) * s, baseY - r * s, CITY.wall, rand, s));
+    }
+    for (let r = 2; r < h; r += 3) {
+      out.push(`<rect x="${n(x0 + c * s + s * 0.7)}" y="${n(baseY - (h - r + 1) * s + s * 0.2)}" width="${n(s * 0.6)}" height="${n(s * 0.7)}" fill="#2a2630"/>`);
+    }
+    for (const dx of [-0.2, 0.7, 1.6]) {
+      out.push(`<rect x="${n(x0 + (c + dx) * s)}" y="${n(baseY - (h + 0.5) * s)}" width="${n(s * 0.6)}" height="${n(s * 0.5)}" fill="${CITY.wall.dark}"/>`);
+    }
+    if (h === 16) top = { x: x0 + c * s, y: baseY - (h + 0.5) * s };
+  }
+  if (ship && top) {
+    // Корабль висит сбоку от верхушки, чуть ниже зубцов: корпус из тёмных
+    // досок, мачта и светлый парус. Не лиловый — по той же причине, что башни.
+    const hull = { base: '#6b4a2a', dark: '#4e3520', light: '#80603a' };
+    const hx = top.x + s * 3, hy = top.y + s * 7;
+    for (let c = 0; c < 9; c++) out.push(block(hx + c * s, hy, hull, rand, s));
+    for (let c = 1; c < 8; c++) out.push(block(hx + c * s, hy + s, hull, rand, s));
+    for (let c = 2; c < 7; c++) out.push(block(hx + c * s, hy + 2 * s, hull, rand, s));
+    out.push(block(hx - s, hy - s, hull, rand, s));
+    out.push(block(hx + 9 * s, hy - s, hull, rand, s));
+    out.push(`<rect x="${n(hx + 4.3 * s)}" y="${n(hy - 5 * s)}" width="${n(s * 0.4)}" height="${n(5 * s)}" fill="#4e3520"/>`);
+    out.push(`<rect x="${n(hx + 2.2 * s)}" y="${n(hy - 4.6 * s)}" width="${n(s * 4.6)}" height="${n(s * 3.2)}" fill="#f2ecca"/>`);
+    out.push(`<rect x="${n(hx + 2.2 * s)}" y="${n(hy - 1.8 * s)}" width="${n(s * 4.6)}" height="${n(s * 0.4)}" fill="#cfc69c"/>`);
+    // Канат от борта к башне: корабль привязан, а не летит.
+    out.push(`<rect x="${n(top.x + 2 * s)}" y="${n(hy - 0.2 * s)}" width="${n(s * 1.2)}" height="${n(s * 0.15)}" fill="#8a7d5a"/>`);
+  }
+  return svg(out.join('\n'));
+}
+
+/**
+ * Тёмный зал внутри башни: камень тот же, но приглушённый, и тёплый
+ * круг света там, где стоят герои, — это факел Алекс. Справа сундуки
+ * и кровать, посередине проём в соседний зал.
+ *
+ * `holes` — в стене дыры от вынутых блоков, выше 56% высоты, то есть
+ * над текстом. `drawings` — рисунки на стенах: башня и звезда по очереди,
+ * тоже выше 56%.
+ */
+function nearCityHall(seed = 2421, { holes = false, drawings = false } = {}) {
+  const rand = rng(seed);
+  const out = [];
+  for (let r = 0; r * B < H; r++) {
+    for (let c = 0; c * B < W; c++) {
+      out.push(block(c * B, r * B, r * B >= GROUND ? CITY.dimFloor : CITY.dim, rand));
+    }
+  }
+  for (let r = 0; r * B < GROUND; r += 5) {
+    out.push(`<rect x="0" y="${n(r * B + B - 6)}" width="${W}" height="6" fill="${CITY.dim.dark}" opacity="0.8"/>`);
+  }
+  // Проём в соседний зал.
+  const dx = W * 0.47;
+  out.push(`<rect x="${n(dx)}" y="${n(GROUND - B * 3)}" width="${n(B * 2)}" height="${n(B * 3)}" fill="${CITY.hole}"/>`);
+
+  const chest = (x) => [
+    `<rect x="${n(x)}" y="${n(GROUND - B * 1.4)}" width="${n(B * 1.6)}" height="${n(B * 1.4)}" fill="#8a6230"/>`,
+    `<rect x="${n(x)}" y="${n(GROUND - B * 0.92)}" width="${n(B * 1.6)}" height="${n(B * 0.16)}" fill="#4e3520"/>`,
+    `<rect x="${n(x + B * 0.65)}" y="${n(GROUND - B * 1.04)}" width="${n(B * 0.3)}" height="${n(B * 0.36)}" fill="#c8c8cc"/>`,
+  ].join('');
+  const bed = (x) => [
+    `<rect x="${n(x)}" y="${n(GROUND - B * 0.7)}" width="${n(B * 2.4)}" height="${n(B * 0.5)}" fill="#a83a3a"/>`,
+    `<rect x="${n(x)}" y="${n(GROUND - B * 0.8)}" width="${n(B * 0.7)}" height="${n(B * 0.6)}" fill="#e9e6de"/>`,
+    `<rect x="${n(x)}" y="${n(GROUND - B * 0.2)}" width="${n(B * 2.4)}" height="${n(B * 0.2)}" fill="#6b4a2a"/>`,
+  ].join('');
+  if (!holes && !drawings) {
+    out.push(chest(W * 0.62), chest(W * 0.68));
+    out.push(bed(W * 0.84));
+  } else {
+    out.push(chest(W * 0.62));
+  }
+  if (holes) {
+    for (const [fx, r] of [[0.7, 8], [0.74, 8], [0.74, 9], [0.86, 11], [0.56, 12], [0.6, 12]]) {
+      const x = Math.round(W * fx / B) * B;
+      out.push(`<rect x="${n(x)}" y="${n(GROUND - r * B)}" width="${B}" height="${B}" fill="${CITY.hole}"/>`);
+    }
+  }
+  if (drawings) {
+    // Рисунки на стене: башня, звезда, башня, звезда… Светлые, чтобы
+    // в темноте зала их было видно.
+    const ink = '#e9e1bd';
+    for (let i = 0; i < 7; i++) {
+      const x = W * 0.08 + i * W * 0.125, y = H * 0.14;
+      if (i % 2 === 0) {
+        out.push(`<rect x="${n(x + B * 0.6)}" y="${n(y)}" width="${n(B * 0.9)}" height="${n(B * 3.2)}" fill="${ink}"/>`);
+        out.push(`<rect x="${n(x + B * 0.4)}" y="${n(y - B * 0.3)}" width="${n(B * 1.3)}" height="${n(B * 0.35)}" fill="${ink}"/>`);
+        out.push(`<rect x="${n(x + B * 0.9)}" y="${n(y + B * 0.8)}" width="${n(B * 0.3)}" height="${n(B * 0.45)}" fill="${CITY.dim.dark}"/>`);
+      } else {
+        const cx = x + B, cy = y + B * 1.5;
+        out.push(`<rect x="${n(cx - B * 0.2)}" y="${n(cy - B * 0.9)}" width="${n(B * 0.4)}" height="${n(B * 1.8)}" fill="${ink}"/>`);
+        out.push(`<rect x="${n(cx - B * 0.9)}" y="${n(cy - B * 0.2)}" width="${n(B * 1.8)}" height="${n(B * 0.4)}" fill="${ink}"/>`);
+        out.push(`<rect x="${n(cx - B * 0.4)}" y="${n(cy - B * 0.4)}" width="${n(B * 0.8)}" height="${n(B * 0.8)}" fill="${ink}"/>`);
+      }
+    }
+  }
+  // Свет факела вокруг героев.
+  out.push(glow(W * 0.27, GROUND - B * 2.5, B * 9));
+  return svg(`${out.join('\n')}
+<rect x="0" y="0" width="${B}" height="${H}" fill="#140f18"/>
+<rect x="${W - B}" y="0" width="${B}" height="${H}" fill="#140f18"/>`, GLOW_DEF);
+}
+
+/**
+ * Эндермен: высокий чёрный молчун с блоком в руках. Голоса у него нет.
+ * Глаза лиловые и светятся — в них ребёнок и не должен смотреть. Тело
+ * обведено лиловатой каймой: чёрный силуэт на тёмном зале иначе пропадает.
+ * В полтора раза выше Стива: при `w: 6` он 6 на 22, Стив при `w: 8` — 8 на 16.
+ */
+function enderman() {
+  const U = 20;
+  const body = '#1d1a24', edge = '#4a3a5e', eye = '#d36cf0', eyeHi = '#f6c8ff';
+  const blk = '#e4dcb0', blkDark = '#b9b087';
+  const art = `
+${px(2 * U, 0, 8 * U, 8 * U, edge)}
+${px(2.3 * U, 0.3 * U, 7.4 * U, 7.4 * U, body)}
+${px(2.8 * U, 4 * U, 2.6 * U, 0.9 * U, eye)}
+${px(6.6 * U, 4 * U, 2.6 * U, 0.9 * U, eye)}
+${px(3.4 * U, 4 * U, 1 * U, 0.9 * U, eyeHi)}
+${px(7.2 * U, 4 * U, 1 * U, 0.9 * U, eyeHi)}
+${px(3 * U, 8 * U, 6 * U, 12 * U, edge)}
+${px(3.3 * U, 8 * U, 5.4 * U, 11.7 * U, body)}
+${px(0.4 * U, 8 * U, 2.6 * U, 13 * U, edge)}
+${px(0.7 * U, 8 * U, 2 * U, 12.7 * U, body)}
+${px(9 * U, 8 * U, 2.6 * U, 13 * U, edge)}
+${px(9.3 * U, 8 * U, 2 * U, 12.7 * U, body)}
+${px(3.2 * U, 20 * U, 2.6 * U, 24 * U, edge)}
+${px(3.5 * U, 20 * U, 2 * U, 24 * U, body)}
+${px(6.2 * U, 20 * U, 2.6 * U, 24 * U, edge)}
+${px(6.5 * U, 20 * U, 2 * U, 24 * U, body)}
+${px(0, 16 * U, 12 * U, 6 * U, blk)}
+${px(0, 20.8 * U, 12 * U, 1.2 * U, blkDark)}
+${px(0.8 * U, 16.8 * U, 2 * U, 1.2 * U, '#f2ecca')}`;
+  return charSvg(art, 12 * U, 44 * U);
+}
+
+write('assets/mc/near-city.svg', nearCity());
+write('assets/mc/far-city.svg', farCity());
+write('assets/mc/far-city-ship.svg', farCity(2411, { ship: true }));
+write('assets/mc/near-city-hall.svg', nearCityHall());
+write('assets/mc/near-city-hole.svg', nearCityHall(2421, { holes: true }));
+write('assets/mc/near-city-drawings.svg', nearCityHall(2421, { drawings: true }));
+write('assets/mc/enderman.svg', enderman());
+
 console.log('\nГотово.');

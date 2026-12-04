@@ -6394,6 +6394,811 @@
    "hintAudio": "98308763"
   }
  ],
+ "minecraft|logic|13|city": [
+  {
+   "type": "oddOneOut",
+   "question": "Что здесь лишнее: бочка, шкаф или ветер?",
+   "hint": "Подумай: два из них — это то, куда складывают вещи. А третий?",
+   "choices": [
+    {
+     "label": "Шкаф",
+     "keywords": [
+      "шкаф"
+     ],
+     "correct": false
+    },
+    {
+     "label": "Ветер",
+     "keywords": [
+      "ветер"
+     ],
+     "correct": true
+    },
+    {
+     "label": "Бочка",
+     "keywords": [
+      "бочка"
+     ],
+     "correct": false
+    }
+   ],
+   "audio": "f03e2526",
+   "hintAudio": "23881c62"
+  },
+  {
+   "type": "oddOneOut",
+   "question": "Что здесь лишнее: стук, скрип или лестница?",
+   "hint": "Подумай: два из них — это звуки. А третий?",
+   "choices": [
+    {
+     "label": "Скрип",
+     "keywords": [
+      "скрип"
+     ],
+     "correct": false
+    },
+    {
+     "label": "Стук",
+     "keywords": [
+      "стук"
+     ],
+     "correct": false
+    },
+    {
+     "label": "Лестница",
+     "keywords": [
+      "лестница"
+     ],
+     "correct": true
+    }
+   ],
+   "audio": "f855ba4a",
+   "hintAudio": "7503515a"
+  },
+  {
+   "type": "oddOneOut",
+   "question": "Что здесь лишнее: кровать, стул или дракон?",
+   "hint": "Подумай: два из них — это мебель. А третий?",
+   "choices": [
+    {
+     "label": "Стул",
+     "keywords": [
+      "стул"
+     ],
+     "correct": false
+    },
+    {
+     "label": "Кровать",
+     "keywords": [
+      "кровать"
+     ],
+     "correct": false
+    },
+    {
+     "label": "Дракон",
+     "keywords": [
+      "дракон"
+     ],
+     "correct": true
+    }
+   ],
+   "audio": "8b793160",
+   "hintAudio": "9e03f636"
+  },
+  {
+   "type": "oddOneOut",
+   "question": "Что здесь лишнее: бочка, сундук или ветер?",
+   "hint": "Подумай: два из них — это то, куда складывают вещи. А третий?",
+   "choices": [
+    {
+     "label": "Бочка",
+     "keywords": [
+      "бочка"
+     ],
+     "correct": false
+    },
+    {
+     "label": "Ветер",
+     "keywords": [
+      "ветер"
+     ],
+     "correct": true
+    },
+    {
+     "label": "Сундук",
+     "keywords": [
+      "сундук"
+     ],
+     "correct": false
+    }
+   ],
+   "audio": "13e5b134",
+   "hintAudio": "23881c62"
+  },
+  {
+   "type": "oddOneOut",
+   "question": "Что здесь лишнее: мост, башня или река?",
+   "hint": "Подумай: два из них — это то, что построили. А третий?",
+   "choices": [
+    {
+     "label": "Мост",
+     "keywords": [
+      "мост"
+     ],
+     "correct": false
+    },
+    {
+     "label": "Башня",
+     "keywords": [
+      "башня"
+     ],
+     "correct": false
+    },
+    {
+     "label": "Река",
+     "keywords": [
+      "река"
+     ],
+     "correct": true
+    }
+   ],
+   "audio": "b88d260b",
+   "hintAudio": "8f3bbe90"
+  }
+ ],
+ "minecraft|math|12|city|wide": [
+  {
+   "type": "addition",
+   "question": "Сколько будет один блок и ещё один блок?",
+   "hint": "Посчитаем вместе: один блок, и прибавим ещё один.",
+   "choices": [
+    {
+     "label": "Пять",
+     "keywords": [
+      "пять",
+      "5"
+     ],
+     "correct": false
+    },
+    {
+     "label": "Ноль",
+     "keywords": [
+      "ноль",
+      "0"
+     ],
+     "correct": false
+    },
+    {
+     "label": "Два",
+     "keywords": [
+      "два",
+      "2"
+     ],
+     "correct": true
+    }
+   ],
+   "audio": "fa6eafb7",
+   "hintAudio": "794caf18"
+  },
+  {
+   "type": "addition",
+   "question": "Сколько будет один блок и ещё три блока?",
+   "hint": "Посчитаем вместе: один блок, и прибавим ещё три.",
+   "choices": [
+    {
+     "label": "Четыре",
+     "keywords": [
+      "четыре",
+      "4"
+     ],
+     "correct": true
+    },
+    {
+     "label": "Семь",
+     "keywords": [
+      "семь",
+      "7"
+     ],
+     "correct": false
+    },
+    {
+     "label": "Один",
+     "keywords": [
+      "один",
+      "1"
+     ],
+     "correct": false
+    }
+   ],
+   "audio": "14865150",
+   "hintAudio": "5fa5bcd3"
+  },
+  {
+   "type": "addition",
+   "question": "Сколько будет два блока и ещё один блок?",
+   "hint": "Посчитаем вместе: два блока, и прибавим ещё один.",
+   "choices": [
+    {
+     "label": "Три",
+     "keywords": [
+      "три",
+      "3"
+     ],
+     "correct": true
+    },
+    {
+     "label": "Восемь",
+     "keywords": [
+      "восемь",
+      "8"
+     ],
+     "correct": false
+    },
+    {
+     "label": "Один",
+     "keywords": [
+      "один",
+      "1"
+     ],
+     "correct": false
+    }
+   ],
+   "audio": "153e243c",
+   "hintAudio": "bbd340e1"
+  },
+  {
+   "type": "addition",
+   "question": "Сколько будет два блока и ещё шесть блоков?",
+   "hint": "Посчитаем вместе: два блока, и прибавим ещё шесть.",
+   "choices": [
+    {
+     "label": "Восемь",
+     "keywords": [
+      "восемь",
+      "8"
+     ],
+     "correct": true
+    },
+    {
+     "label": "Два",
+     "keywords": [
+      "два",
+      "2"
+     ],
+     "correct": false
+    },
+    {
+     "label": "Двенадцать",
+     "keywords": [
+      "двенадцать",
+      "12"
+     ],
+     "correct": false
+    }
+   ],
+   "audio": "e61c4601",
+   "hintAudio": "8564fd52"
+  },
+  {
+   "type": "addition",
+   "question": "Сколько будет три блока и ещё шесть блоков?",
+   "hint": "Посчитаем вместе: три блока, и прибавим ещё шесть.",
+   "choices": [
+    {
+     "label": "Девять",
+     "keywords": [
+      "девять",
+      "9"
+     ],
+     "correct": true
+    },
+    {
+     "label": "Три",
+     "keywords": [
+      "три",
+      "3"
+     ],
+     "correct": false
+    },
+    {
+     "label": "Двенадцать",
+     "keywords": [
+      "двенадцать",
+      "12"
+     ],
+     "correct": false
+    }
+   ],
+   "audio": "344c4fa5",
+   "hintAudio": "dfe7b8ee"
+  }
+ ],
+ "minecraft|logic|10|city": [
+  {
+   "type": "pattern",
+   "question": "Что дальше: дверь, башня, дверь, башня, а потом?",
+   "hint": "Они идут по очереди. После «башня» снова начинается тот же порядок.",
+   "choices": [
+    {
+     "label": "Дверь",
+     "keywords": [
+      "дверь"
+     ],
+     "correct": true
+    },
+    {
+     "label": "Башня",
+     "keywords": [
+      "башня"
+     ],
+     "correct": false
+    },
+    {
+     "label": "Сундук",
+     "keywords": [
+      "сундук"
+     ],
+     "correct": false
+    }
+   ],
+   "audio": "b9af9ab5",
+   "hintAudio": "d972e6f0"
+  },
+  {
+   "type": "pattern",
+   "question": "Что дальше: башня, звезда, башня, звезда, а потом?",
+   "hint": "Они идут по очереди. После «звезда» снова начинается тот же порядок.",
+   "choices": [
+    {
+     "label": "Башня",
+     "keywords": [
+      "башня"
+     ],
+     "correct": true
+    },
+    {
+     "label": "Остров",
+     "keywords": [
+      "остров"
+     ],
+     "correct": false
+    },
+    {
+     "label": "Звезда",
+     "keywords": [
+      "звезда"
+     ],
+     "correct": false
+    }
+   ],
+   "audio": "ca36c255",
+   "hintAudio": "d8e326f8"
+  },
+  {
+   "type": "pattern",
+   "question": "Что дальше: остров, сундук, остров, сундук, а потом?",
+   "hint": "Они идут по очереди. После «сундук» снова начинается тот же порядок.",
+   "choices": [
+    {
+     "label": "Сундук",
+     "keywords": [
+      "сундук"
+     ],
+     "correct": false
+    },
+    {
+     "label": "Остров",
+     "keywords": [
+      "остров"
+     ],
+     "correct": true
+    },
+    {
+     "label": "Звезда",
+     "keywords": [
+      "звезда"
+     ],
+     "correct": false
+    }
+   ],
+   "audio": "ba04c291",
+   "hintAudio": "8e93a4e1"
+  },
+  {
+   "type": "pattern",
+   "question": "Что дальше: звезда, дверь, звезда, дверь, а потом?",
+   "hint": "Они идут по очереди. После «дверь» снова начинается тот же порядок.",
+   "choices": [
+    {
+     "label": "Звезда",
+     "keywords": [
+      "звезда"
+     ],
+     "correct": true
+    },
+    {
+     "label": "Дверь",
+     "keywords": [
+      "дверь"
+     ],
+     "correct": false
+    },
+    {
+     "label": "Башня",
+     "keywords": [
+      "башня"
+     ],
+     "correct": false
+    }
+   ],
+   "audio": "d6a7408d",
+   "hintAudio": "3a657572"
+  },
+  {
+   "type": "pattern",
+   "question": "Что дальше: лестница, звезда, лестница, звезда, а потом?",
+   "hint": "Они идут по очереди. После «звезда» снова начинается тот же порядок.",
+   "choices": [
+    {
+     "label": "Лестница",
+     "keywords": [
+      "лестница"
+     ],
+     "correct": true
+    },
+    {
+     "label": "Звезда",
+     "keywords": [
+      "звезда"
+     ],
+     "correct": false
+    },
+    {
+     "label": "Остров",
+     "keywords": [
+      "остров"
+     ],
+     "correct": false
+    }
+   ],
+   "audio": "fdba3599",
+   "hintAudio": "d8e326f8"
+  }
+ ],
+ "minecraft|math|8|city|wide": [
+  {
+   "type": "subtraction",
+   "question": "Было четыре блока, кто-то унёс три блока. Сколько осталось?",
+   "hint": "Было четыре, пропало три. Отними и скажи, сколько стало.",
+   "choices": [
+    {
+     "label": "Три",
+     "keywords": [
+      "три",
+      "3"
+     ],
+     "correct": false
+    },
+    {
+     "label": "Семь",
+     "keywords": [
+      "семь",
+      "7"
+     ],
+     "correct": false
+    },
+    {
+     "label": "Один",
+     "keywords": [
+      "один",
+      "1"
+     ],
+     "correct": true
+    }
+   ],
+   "audio": "e023fae0",
+   "hintAudio": "ff82a9fc"
+  },
+  {
+   "type": "subtraction",
+   "question": "Было семь блоков, кто-то унёс шесть блоков. Сколько осталось?",
+   "hint": "Было семь, пропало шесть. Отними и скажи, сколько стало.",
+   "choices": [
+    {
+     "label": "Один",
+     "keywords": [
+      "один",
+      "1"
+     ],
+     "correct": true
+    },
+    {
+     "label": "Семь",
+     "keywords": [
+      "семь",
+      "7"
+     ],
+     "correct": false
+    },
+    {
+     "label": "Три",
+     "keywords": [
+      "три",
+      "3"
+     ],
+     "correct": false
+    }
+   ],
+   "audio": "b62bc6f6",
+   "hintAudio": "4091d038"
+  },
+  {
+   "type": "subtraction",
+   "question": "Было восемь блоков, кто-то унёс два блока. Сколько осталось?",
+   "hint": "Было восемь, пропало два. Отними и скажи, сколько стало.",
+   "choices": [
+    {
+     "label": "Один",
+     "keywords": [
+      "один",
+      "1"
+     ],
+     "correct": false
+    },
+    {
+     "label": "Восемь",
+     "keywords": [
+      "восемь",
+      "8"
+     ],
+     "correct": false
+    },
+    {
+     "label": "Шесть",
+     "keywords": [
+      "шесть",
+      "6"
+     ],
+     "correct": true
+    }
+   ],
+   "audio": "cb51d658",
+   "hintAudio": "f3231f46"
+  },
+  {
+   "type": "subtraction",
+   "question": "Было семь блоков, кто-то унёс три блока. Сколько осталось?",
+   "hint": "Было семь, пропало три. Отними и скажи, сколько стало.",
+   "choices": [
+    {
+     "label": "Четыре",
+     "keywords": [
+      "четыре",
+      "4"
+     ],
+     "correct": true
+    },
+    {
+     "label": "Два",
+     "keywords": [
+      "два",
+      "2"
+     ],
+     "correct": false
+    },
+    {
+     "label": "Семь",
+     "keywords": [
+      "семь",
+      "7"
+     ],
+     "correct": false
+    }
+   ],
+   "audio": "484ad59c",
+   "hintAudio": "d409895a"
+  },
+  {
+   "type": "subtraction",
+   "question": "Было три блока, кто-то унёс один блок. Сколько осталось?",
+   "hint": "Было три, пропало один. Отними и скажи, сколько стало.",
+   "choices": [
+    {
+     "label": "Ноль",
+     "keywords": [
+      "ноль",
+      "0"
+     ],
+     "correct": false
+    },
+    {
+     "label": "Два",
+     "keywords": [
+      "два",
+      "2"
+     ],
+     "correct": true
+    },
+    {
+     "label": "Четыре",
+     "keywords": [
+      "четыре",
+      "4"
+     ],
+     "correct": false
+    }
+   ],
+   "audio": "8e4388bf",
+   "hintAudio": "a81002f3"
+  }
+ ],
+ "minecraft|math|16|city|wide": [
+  {
+   "type": "next",
+   "question": "Какое число идёт после девяти?",
+   "hint": "Посчитай по порядку: восемь, девять, а дальше?",
+   "choices": [
+    {
+     "label": "Десять",
+     "keywords": [
+      "десять",
+      "10"
+     ],
+     "correct": true
+    },
+    {
+     "label": "Двенадцать",
+     "keywords": [
+      "двенадцать",
+      "12"
+     ],
+     "correct": false
+    },
+    {
+     "label": "Восемь",
+     "keywords": [
+      "восемь",
+      "8"
+     ],
+     "correct": false
+    }
+   ],
+   "audio": "3b9b2aea",
+   "hintAudio": "30b281f5"
+  },
+  {
+   "type": "next",
+   "question": "Какое число идёт после четырнадцати?",
+   "hint": "Посчитай по порядку: тринадцать, четырнадцать, а дальше?",
+   "choices": [
+    {
+     "label": "Тринадцать",
+     "keywords": [
+      "тринадцать",
+      "13"
+     ],
+     "correct": false
+    },
+    {
+     "label": "Одиннадцать",
+     "keywords": [
+      "одиннадцать",
+      "11"
+     ],
+     "correct": false
+    },
+    {
+     "label": "Пятнадцать",
+     "keywords": [
+      "пятнадцать",
+      "15"
+     ],
+     "correct": true
+    }
+   ],
+   "audio": "89c1fad8",
+   "hintAudio": "7b3c9836"
+  },
+  {
+   "type": "next",
+   "question": "Какое число идёт после тринадцати?",
+   "hint": "Посчитай по порядку: двенадцать, тринадцать, а дальше?",
+   "choices": [
+    {
+     "label": "Четырнадцать",
+     "keywords": [
+      "четырнадцать",
+      "14"
+     ],
+     "correct": true
+    },
+    {
+     "label": "Двенадцать",
+     "keywords": [
+      "двенадцать",
+      "12"
+     ],
+     "correct": false
+    },
+    {
+     "label": "Шестнадцать",
+     "keywords": [
+      "шестнадцать",
+      "16"
+     ],
+     "correct": false
+    }
+   ],
+   "audio": "98ac4dff",
+   "hintAudio": "beca14be"
+  },
+  {
+   "type": "next",
+   "question": "Какое число идёт после трёх?",
+   "hint": "Посчитай по порядку: два, три, а дальше?",
+   "choices": [
+    {
+     "label": "Два",
+     "keywords": [
+      "два",
+      "2"
+     ],
+     "correct": false
+    },
+    {
+     "label": "Восемь",
+     "keywords": [
+      "восемь",
+      "8"
+     ],
+     "correct": false
+    },
+    {
+     "label": "Четыре",
+     "keywords": [
+      "четыре",
+      "4"
+     ],
+     "correct": true
+    }
+   ],
+   "audio": "f1fa7710",
+   "hintAudio": "1d3ac6c9"
+  },
+  {
+   "type": "next",
+   "question": "Какое число идёт после десяти?",
+   "hint": "Посчитай по порядку: девять, десять, а дальше?",
+   "choices": [
+    {
+     "label": "Одиннадцать",
+     "keywords": [
+      "одиннадцать",
+      "11"
+     ],
+     "correct": true
+    },
+    {
+     "label": "Девять",
+     "keywords": [
+      "девять",
+      "9"
+     ],
+     "correct": false
+    },
+    {
+     "label": "Шестнадцать",
+     "keywords": [
+      "шестнадцать",
+      "16"
+     ],
+     "correct": false
+    }
+   ],
+   "audio": "330b06db",
+   "hintAudio": "dbb03598"
+  }
+ ],
  "minecraft|logic|10|chorus": [
   {
    "type": "oddOneOut",

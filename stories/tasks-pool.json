@@ -6397,69 +6397,76 @@
  "minecraft|logic|10|chorus": [
   {
    "type": "oddOneOut",
-   "question": "Что здесь лишнее: дерево, цветок или камень?",
-   "hint": "Подумай: два из них — это то, что растёт. А третий?",
+   "question": "Что здесь лишнее: красный, жёлтый или круглый?",
+   "hint": "Подумай: два из них — это цвета. А третий?",
    "choices": [
     {
-     "label": "Камень",
+     "label": "Круглый",
      "keywords": [
-      "камень"
+      "круглый"
      ],
      "correct": true
     },
     {
-     "label": "Дерево",
+     "label": "Красный",
      "keywords": [
-      "дерево"
+      "красный"
      ],
      "correct": false
     },
     {
-     "label": "Цветок",
+     "label": "Жёлтый",
      "keywords": [
-      "цветок"
+      "жёлтый"
      ],
      "correct": false
     }
    ],
-   "audio": "4ce4538b",
-   "hintAudio": "29fd7f35"
+   "audio": "c626987d",
+   "hintAudio": "fc4514f9"
   },
   {
    "type": "oddOneOut",
-   "question": "Что здесь лишнее: ветка, корень или ложка?",
-   "hint": "Подумай: два из них — это части дерева. А третий?",
+   "question": "Что здесь лишнее: птица, бабочка или корова?",
+   "hint": "Подумай: два из них — это те, кто летает. А третий?",
    "choices": [
     {
-     "label": "Ветка",
+     "label": "Птица",
      "keywords": [
-      "ветка"
+      "птица"
      ],
      "correct": false
     },
     {
-     "label": "Ложка",
+     "label": "Бабочка",
      "keywords": [
-      "ложка"
+      "бабочка"
+     ],
+     "correct": false
+    },
+    {
+     "label": "Корова",
+     "keywords": [
+      "корова"
      ],
      "correct": true
-    },
-    {
-     "label": "Корень",
-     "keywords": [
-      "корень"
-     ],
-     "correct": false
     }
    ],
-   "audio": "469441d8",
-   "hintAudio": "eef9662a"
+   "audio": "7da8ec32",
+   "hintAudio": "3af14266"
   },
   {
    "type": "oddOneOut",
-   "question": "Что здесь лишнее: груша, слива или камень?",
+   "question": "Что здесь лишнее: слива, груша или молоток?",
    "hint": "Подумай: два из них — это фрукты. А третий?",
    "choices": [
+    {
+     "label": "Молоток",
+     "keywords": [
+      "молоток"
+     ],
+     "correct": true
+    },
     {
      "label": "Груша",
      "keywords": [
@@ -6473,107 +6480,70 @@
       "слива"
      ],
      "correct": false
-    },
-    {
-     "label": "Камень",
-     "keywords": [
-      "камень"
-     ],
-     "correct": true
     }
    ],
-   "audio": "ebb5008a",
+   "audio": "eaa91669",
    "hintAudio": "a78a4162"
   },
   {
    "type": "oddOneOut",
-   "question": "Что здесь лишнее: птица, бабочка или корова?",
-   "hint": "Подумай: два из них — это те, кто летает. А третий?",
+   "question": "Что здесь лишнее: фонарь, свеча или хлеб?",
+   "hint": "Подумай: два из них — это то, что светит. А третий?",
    "choices": [
     {
-     "label": "Корова",
+     "label": "Фонарь",
      "keywords": [
-      "корова"
+      "фонарь"
+     ],
+     "correct": false
+    },
+    {
+     "label": "Хлеб",
+     "keywords": [
+      "хлеб"
      ],
      "correct": true
     },
     {
-     "label": "Бабочка",
+     "label": "Свеча",
      "keywords": [
-      "бабочка"
-     ],
-     "correct": false
-    },
-    {
-     "label": "Птица",
-     "keywords": [
-      "птица"
+      "свеча"
      ],
      "correct": false
     }
    ],
-   "audio": "7da8ec32",
-   "hintAudio": "3af14266"
+   "audio": "66089ab6",
+   "hintAudio": "904778b3"
   },
   {
    "type": "oddOneOut",
-   "question": "Что здесь лишнее: цветок, куст или камень?",
-   "hint": "Подумай: два из них — это то, что растёт. А третий?",
+   "question": "Что здесь лишнее: яблоко, груша или молоток?",
+   "hint": "Подумай: два из них — это фрукты. А третий?",
    "choices": [
     {
-     "label": "Камень",
+     "label": "Яблоко",
      "keywords": [
-      "камень"
+      "яблоко"
+     ],
+     "correct": false
+    },
+    {
+     "label": "Груша",
+     "keywords": [
+      "груша"
+     ],
+     "correct": false
+    },
+    {
+     "label": "Молоток",
+     "keywords": [
+      "молоток"
      ],
      "correct": true
-    },
-    {
-     "label": "Куст",
-     "keywords": [
-      "куст"
-     ],
-     "correct": false
-    },
-    {
-     "label": "Цветок",
-     "keywords": [
-      "цветок"
-     ],
-     "correct": false
     }
    ],
-   "audio": "d5a9df23",
-   "hintAudio": "29fd7f35"
-  },
-  {
-   "type": "pattern",
-   "question": "Что дальше: фрукт, мешок, фрукт, мешок, а потом?",
-   "hint": "Они идут по очереди. После «мешок» снова начинается тот же порядок.",
-   "choices": [
-    {
-     "label": "Фрукт",
-     "keywords": [
-      "фрукт"
-     ],
-     "correct": true
-    },
-    {
-     "label": "Мешок",
-     "keywords": [
-      "мешок"
-     ],
-     "correct": false
-    },
-    {
-     "label": "Крыло",
-     "keywords": [
-      "крыло"
-     ],
-     "correct": false
-    }
-   ],
-   "audio": "414d5315",
-   "hintAudio": "14ccb11e"
+   "audio": "625c1b86",
+   "hintAudio": "a78a4162"
   },
   {
    "type": "pattern",
@@ -6588,18 +6558,18 @@
      "correct": false
     },
     {
-     "label": "Ветка",
-     "keywords": [
-      "ветка"
-     ],
-     "correct": false
-    },
-    {
      "label": "Камень",
      "keywords": [
       "камень"
      ],
      "correct": true
+    },
+    {
+     "label": "Ветка",
+     "keywords": [
+      "ветка"
+     ],
+     "correct": false
     }
    ],
    "audio": "47926a2b",
@@ -6607,8 +6577,8 @@
   },
   {
    "type": "pattern",
-   "question": "Что дальше: ветка, крыло, ветка, крыло, а потом?",
-   "hint": "Они идут по очереди. После «крыло» снова начинается тот же порядок.",
+   "question": "Что дальше: ветка, камень, ветка, камень, а потом?",
+   "hint": "Они идут по очереди. После «камень» снова начинается тот же порядок.",
    "choices": [
     {
      "label": "Ветка",
@@ -6618,28 +6588,35 @@
      "correct": true
     },
     {
-     "label": "Крыло",
+     "label": "Камень",
      "keywords": [
-      "крыло"
+      "камень"
      ],
      "correct": false
     },
     {
-     "label": "Фрукт",
+     "label": "Мешок",
      "keywords": [
-      "фрукт"
+      "мешок"
      ],
      "correct": false
     }
    ],
-   "audio": "87d328fd",
-   "hintAudio": "d0a69175"
+   "audio": "b2a5e59b",
+   "hintAudio": "5de94b29"
   },
   {
    "type": "pattern",
-   "question": "Что дальше: крыло, фрукт, крыло, фрукт, а потом?",
-   "hint": "Они идут по очереди. После «фрукт» снова начинается тот же порядок.",
+   "question": "Что дальше: мешок, ветка, мешок, ветка, а потом?",
+   "hint": "Они идут по очереди. После «ветка» снова начинается тот же порядок.",
    "choices": [
+    {
+     "label": "Мешок",
+     "keywords": [
+      "мешок"
+     ],
+     "correct": true
+    },
     {
      "label": "Камень",
      "keywords": [
@@ -6648,11 +6625,34 @@
      "correct": false
     },
     {
+     "label": "Ветка",
+     "keywords": [
+      "ветка"
+     ],
+     "correct": false
+    }
+   ],
+   "audio": "fd57c6ed",
+   "hintAudio": "6df8ab98"
+  },
+  {
+   "type": "pattern",
+   "question": "Что дальше: крыло, фрукт, крыло, фрукт, а потом?",
+   "hint": "Они идут по очереди. После «фрукт» снова начинается тот же порядок.",
+   "choices": [
+    {
      "label": "Крыло",
      "keywords": [
       "крыло"
      ],
      "correct": true
+    },
+    {
+     "label": "Камень",
+     "keywords": [
+      "камень"
+     ],
+     "correct": false
     },
     {
      "label": "Фрукт",
@@ -6667,13 +6667,20 @@
   },
   {
    "type": "pattern",
-   "question": "Что дальше: мешок, ветка, мешок, ветка, а потом?",
-   "hint": "Они идут по очереди. После «ветка» снова начинается тот же порядок.",
+   "question": "Что дальше: ветка, крыло, ветка, крыло, а потом?",
+   "hint": "Они идут по очереди. После «крыло» снова начинается тот же порядок.",
    "choices": [
     {
-     "label": "Камень",
+     "label": "Фрукт",
      "keywords": [
-      "камень"
+      "фрукт"
+     ],
+     "correct": false
+    },
+    {
+     "label": "Крыло",
+     "keywords": [
+      "крыло"
      ],
      "correct": false
     },
@@ -6682,18 +6689,11 @@
      "keywords": [
       "ветка"
      ],
-     "correct": false
-    },
-    {
-     "label": "Мешок",
-     "keywords": [
-      "мешок"
-     ],
      "correct": true
     }
    ],
-   "audio": "fd57c6ed",
-   "hintAudio": "6df8ab98"
+   "audio": "87d328fd",
+   "hintAudio": "d0a69175"
   }
  ],
  "minecraft|math|15|chorus|wide": [

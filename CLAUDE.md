@@ -190,6 +190,28 @@ tests-story.mjs         её проверка на синтетических и
 9. **Проверка** — тесты, прогон истории целиком в браузере, затем боевой
    адрес. Что именно смотреть — в разделе «Что проверять».
 
+## Загрузка в репозиторий
+
+Изменения уходят в `main` только через PR, напрямую в `main` не пушим.
+Работаем от аккаунта **kuzia84**. Права на запись в `VCMacte/interactive-comic`
+у него нет, поэтому ветка живёт в его форке `kuzia84/interactive-comic`
+(remote `fork`), а сливает PR владелец, VCMacte.
+
+1. Проверьте аккаунт: `gh api user --jq .login` должен вернуть `kuzia84`.
+   Иначе переключите: `gh auth switch -h github.com -u kuzia84`.
+2. Создайте ветку от свежего `origin/main` и закоммитьте в неё.
+   Имя ветки — по сути правки, например `day-23-far-isles`.
+3. Отправьте ветку в форк: `git push -u fork <ветка>`.
+4. Откройте PR в `main`:
+   `gh pr create --repo VCMacte/interactive-comic --base main --head kuzia84:<ветка>`.
+5. Проведите код-ревью PR (`/code-review <ссылка на PR>`).
+6. Исправьте найденное, закоммитьте в ту же ветку и отправьте в форк.
+7. Слейте PR от владельца и сразу верните аккаунт:
+   `gh auth switch -u VCMacte`, затем `gh pr merge <номер> --repo VCMacte/interactive-comic --merge`,
+   затем `gh auth switch -u kuzia84`.
+8. Обновите локальный `main`: `git checkout main && git pull origin main`.
+9. Проверьте боевой адрес: новый номер `CACHE` в `sw.js`, новые записи играют.
+
 ## Формат сценария
 
 ```jsonc

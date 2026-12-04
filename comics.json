@@ -6,6 +6,13 @@
     "cover": "assets/covers/dragon-calls.webp",
     "comics": [
       {
+        "id": "empty-city",
+        "title": "Пустой город",
+        "subtitle": "Двадцать четвёртый день Стива · пять игр",
+        "cover": "assets/covers/empty-city.webp",
+        "story": "stories/empty-city.json"
+      },
+      {
         "id": "far-isles",
         "title": "Дальние острова",
         "subtitle": "Двадцать третий день Стива · пять игр",

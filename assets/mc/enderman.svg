@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 880" width="240" height="880">
+<style>
+  .idle { animation: idle 3.2s ease-in-out infinite; transform-origin: 50% 100%; }
+  @keyframes idle { 0%,100% { transform: translateY(0) } 50% { transform: translateY(-6px) } }
+  @media (prefers-reduced-motion: reduce) { .idle { animation: none } }
+  
+</style>
+<g class="idle">
+
+<rect x="40" y="0" width="160" height="160" fill="#4a3a5e"/>
+<rect x="46" y="6" width="148" height="148" fill="#1d1a24"/>
+<rect x="56" y="80" width="52" height="18" fill="#d36cf0"/>
+<rect x="132" y="80" width="52" height="18" fill="#d36cf0"/>
+<rect x="68" y="80" width="20" height="18" fill="#f6c8ff"/>
+<rect x="144" y="80" width="20" height="18" fill="#f6c8ff"/>
+<rect x="60" y="160" width="120" height="240" fill="#4a3a5e"/>
+<rect x="66" y="160" width="108" height="234" fill="#1d1a24"/>
+<rect x="8" y="160" width="52" height="260" fill="#4a3a5e"/>
+<rect x="14" y="160" width="40" height="254" fill="#1d1a24"/>
+<rect x="180" y="160" width="52" height="260" fill="#4a3a5e"/>
+<rect x="186" y="160" width="40" height="254" fill="#1d1a24"/>
+<rect x="64" y="400" width="52" height="480" fill="#4a3a5e"/>
+<rect x="70" y="400" width="40" height="480" fill="#1d1a24"/>
+<rect x="124" y="400" width="52" height="480" fill="#4a3a5e"/>
+<rect x="130" y="400" width="40" height="480" fill="#1d1a24"/>
+<rect x="0" y="320" width="240" height="120" fill="#e4dcb0"/>
+<rect x="0" y="416" width="240" height="24" fill="#b9b087"/>
+<rect x="16" y="336" width="40" height="24" fill="#f2ecca"/>
+</g>
+</svg>

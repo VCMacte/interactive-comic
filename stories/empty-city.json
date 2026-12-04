@@ -1,0 +1,408 @@
+{
+  "title": "Пустой город",
+  "theme": "minecraft",
+  "voice": "hero",
+  "start": "door",
+  "hook": "у верхушки башни в воздухе висит корабль",
+  "closes": [
+    "far-isles"
+  ],
+  "scenes": {
+    "door": {
+      "bg": {
+        "sky": "assets/mc/sky-void.webp",
+        "stars": "assets/mc/stars-void.svg",
+        "far": "assets/mc/far-city.svg",
+        "near": "assets/mc/near-city.svg"
+      },
+      "cast": [
+        {
+          "src": "assets/mc/steve.svg",
+          "x": 20,
+          "y": 28,
+          "w": 8
+        },
+        {
+          "src": "assets/mc/alex.svg",
+          "x": 30,
+          "y": 28,
+          "w": 8
+        },
+        {
+          "src": "assets/mc/dragon.svg",
+          "x": 62,
+          "y": 28,
+          "w": 26
+        }
+      ],
+      "voice": "villain",
+      "text": "Дракон перенёс их через пустоту и сел у светлой башни. Дверь открыта, внутри темно! «Сверху я видел: там бродят высокие чёрные молчуны. Не смотрите им в глаза — рассердятся!»",
+      "prompt": "Войдём сразу или сперва зажжём факел?",
+      "choices": [
+        {
+          "label": "Войти сразу",
+          "keywords": [
+            "войти",
+            "войдём",
+            "сразу",
+            "войти сразу"
+          ],
+          "voice": "hero",
+          "say": "Стив шагнул в темноту. «Ой, ничего не видно! Алекс, свети!»",
+          "dir": "forward",
+          "next": "hall"
+        },
+        {
+          "label": "Зажечь факел",
+          "keywords": [
+            "зажечь",
+            "зажжём",
+            "факел",
+            "свет",
+            "с факелом",
+            "зажечь факел"
+          ],
+          "voice": "ally",
+          "say": "Алекс зажгла факел. «Вот так светлее. Идём!»",
+          "dir": "forward",
+          "next": "hall"
+        }
+      ]
+    },
+    "hall": {
+      "bg": {
+        "near": "assets/mc/near-city-hall.svg"
+      },
+      "cast": [
+        {
+          "src": "assets/mc/steve.svg",
+          "x": 20,
+          "y": 28,
+          "w": 8
+        },
+        {
+          "src": "assets/mc/alex.svg",
+          "x": 30,
+          "y": 28,
+          "w": 8
+        }
+      ],
+      "voice": "ally",
+      "text": "Алекс подняла факел. Большой зал, сундуки закрыты, кровати застелены — и никого! «Эй! Есть тут кто?» Никто не ответил.",
+      "task": {
+        "kind": "logic",
+        "max": 13,
+        "types": [
+          "oddOneOut"
+        ],
+        "topic": "city"
+      },
+      "next": "marks"
+    },
+    "marks": {
+      "bg": {
+        "near": "assets/mc/near-city-hall.svg"
+      },
+      "cast": [
+        {
+          "src": "assets/mc/alex.svg",
+          "x": 16,
+          "y": 28,
+          "w": 8
+        },
+        {
+          "src": "assets/mc/steve.svg",
+          "x": 28,
+          "y": 28,
+          "w": 8
+        }
+      ],
+      "voice": "hero",
+      "text": "Стив достал из мешка блоки. «Поставлю по блоку на каждом повороте — и дорогу назад найдём!»",
+      "task": {
+        "kind": "math",
+        "max": 12,
+        "types": [
+          "addition"
+        ],
+        "topic": "city",
+        "spread": "wide"
+      },
+      "next": "noise"
+    },
+    "noise": {
+      "bg": {
+        "near": "assets/mc/near-city-hall.svg"
+      },
+      "cast": [
+        {
+          "src": "assets/mc/steve.svg",
+          "x": 20,
+          "y": 28,
+          "w": 8
+        },
+        {
+          "src": "assets/mc/alex.svg",
+          "x": 30,
+          "y": 28,
+          "w": 8
+        },
+        {
+          "src": "assets/mc/gold-glint.svg",
+          "x": 76,
+          "y": 26,
+          "w": 6
+        }
+      ],
+      "voice": "hero",
+      "text": "Где-то хлопнула дверь. Потом зашуршало — то справа, то слева! А у стенки что-то блеснуло жёлтым. Стив сказал шёпотом. «Кто тут?»",
+      "prompt": "Пойдём на шорох или глянем, что блестит?",
+      "choices": [
+        {
+          "label": "Пойти на шорох",
+          "keywords": [
+            "шорох",
+            "на шорох",
+            "пойти на шорох"
+          ],
+          "dir": "left",
+          "next": "rustle"
+        },
+        {
+          "label": "Что блестит?",
+          "keywords": [
+            "блестит",
+            "глянем",
+            "что блестит",
+            "золото",
+            "к золоту",
+            "посмотрим что блестит"
+          ],
+          "voice": "kid",
+          "say": "Из-за сундука кто-то хрюкнул! «Хрю! Я на хвосте дракона прокатился! И золото со мной!» Стив пожал плечами, и они с Алекс пошли наверх.",
+          "dir": "right",
+          "next": "pictures"
+        }
+      ]
+    },
+    "rustle": {
+      "bg": {
+        "near": "assets/mc/near-city-hole.svg"
+      },
+      "cast": [
+        {
+          "src": "assets/mc/steve.svg",
+          "x": 16,
+          "y": 28,
+          "w": 8
+        },
+        {
+          "src": "assets/mc/alex.svg",
+          "x": 26,
+          "y": 28,
+          "w": 8
+        }
+      ],
+      "voice": "ally",
+      "text": "За дверью было пусто. Только в стене дыра — будто кто-то вынул блок! Алекс сказала тихо. «Кто-то тут ходит. Глянем сверху — оттуда всё видно!»",
+      "prompt": "Пойдём наверх?",
+      "choices": [
+        {
+          "label": "Идти наверх",
+          "keywords": [
+            "идти",
+            "пойдём",
+            "наверх",
+            "да"
+          ],
+          "dir": "forward",
+          "next": "pictures"
+        }
+      ]
+    },
+    "pictures": {
+      "bg": {
+        "near": "assets/mc/near-city-drawings.svg"
+      },
+      "cast": [
+        {
+          "src": "assets/mc/steve.svg",
+          "x": 20,
+          "y": 28,
+          "w": 8
+        },
+        {
+          "src": "assets/mc/alex.svg",
+          "x": 30,
+          "y": 28,
+          "w": 8
+        }
+      ],
+      "voice": "hero",
+      "text": "Наверху всюду были рисунки: башня, звезда, дверь, остров, сундук! Стив провёл пальцем. «Тут кто-то жил. И рисовал!»",
+      "task": {
+        "kind": "logic",
+        "max": 10,
+        "types": [
+          "pattern"
+        ],
+        "topic": "city"
+      },
+      "next": "gone"
+    },
+    "gone": {
+      "bg": {
+        "near": "assets/mc/near-city-hole.svg"
+      },
+      "cast": [
+        {
+          "src": "assets/mc/alex.svg",
+          "x": 16,
+          "y": 28,
+          "w": 8
+        },
+        {
+          "src": "assets/mc/steve.svg",
+          "x": 28,
+          "y": 28,
+          "w": 8
+        }
+      ],
+      "voice": "ally",
+      "text": "Стив оглянулся — а его блоков на поворотах стало меньше! А в стене появились дырки. Алекс нахмурилась. «Кто-то их уносит!»",
+      "task": {
+        "kind": "math",
+        "max": 8,
+        "types": [
+          "subtraction"
+        ],
+        "topic": "city",
+        "spread": "wide"
+      },
+      "next": "ender"
+    },
+    "ender": {
+      "bg": {
+        "near": "assets/mc/near-city-hall.svg"
+      },
+      "cast": [
+        {
+          "src": "assets/mc/steve.svg",
+          "x": 18,
+          "y": 28,
+          "w": 8
+        },
+        {
+          "src": "assets/mc/alex.svg",
+          "x": 28,
+          "y": 28,
+          "w": 8
+        },
+        {
+          "src": "assets/mc/enderman.svg",
+          "x": 74,
+          "y": 28,
+          "w": 6
+        }
+      ],
+      "voice": "ally",
+      "text": "Из-за угла вышел кто-то высокий и чёрный, с блоком в руках! Алекс шепнула. «Это он! Помнишь, что сказал дракон?»",
+      "prompt": "Куда смотреть: в пол или в глаза?",
+      "choices": [
+        {
+          "label": "Смотреть в пол",
+          "keywords": [
+            "смотреть в пол",
+            "в пол",
+            "пол",
+            "под ноги",
+            "вниз",
+            "не смотреть",
+            "не в глаза",
+            "в глаза не смотреть",
+            "не смотреть в глаза",
+            "не смотрим"
+          ],
+          "dir": "forward",
+          "next": "pass"
+        },
+        {
+          "label": "В глаза",
+          "keywords": [
+            "посмотреть в глаза",
+            "смотреть в глаза",
+            "в глаза"
+          ],
+          "hint": "Нет-нет! Дракон же сказал: в глаза не смотреть. Куда тогда?"
+        }
+      ]
+    },
+    "pass": {
+      "bg": {
+        "near": "assets/mc/near-city-hole.svg"
+      },
+      "cast": [
+        {
+          "src": "assets/mc/steve.svg",
+          "x": 18,
+          "y": 28,
+          "w": 8
+        },
+        {
+          "src": "assets/mc/alex.svg",
+          "x": 28,
+          "y": 28,
+          "w": 8
+        },
+        {
+          "src": "assets/mc/enderman.svg",
+          "x": 74,
+          "y": 28,
+          "w": 6
+        }
+      ],
+      "voice": "hero",
+      "text": "Стив смотрел в пол и шептал. «Раз, два, три…» Краем глаза он увидел: высокий чёрный сунул блок в дыру в стене. Вот кто брал блоки!",
+      "task": {
+        "kind": "math",
+        "max": 16,
+        "types": [
+          "next"
+        ],
+        "topic": "city",
+        "spread": "wide"
+      },
+      "next": "ship"
+    },
+    "ship": {
+      "bg": {
+        "sky": "assets/mc/sky-void.webp",
+        "stars": "assets/mc/stars-void.svg",
+        "far": "assets/mc/far-city-ship.svg",
+        "near": "assets/mc/near-city.svg"
+      },
+      "cast": [
+        {
+          "src": "assets/mc/steve.svg",
+          "x": 20,
+          "y": 28,
+          "w": 8
+        },
+        {
+          "src": "assets/mc/alex.svg",
+          "x": 30,
+          "y": 28,
+          "w": 8
+        },
+        {
+          "src": "assets/mc/dragon.svg",
+          "x": 62,
+          "y": 28,
+          "w": 22
+        }
+      ],
+      "voice": "ally",
+      "text": "По оставшимся блокам они вышли к дракону. Алекс оглянулась. «Всё застелено и закрыто. Жители не убегали — ушли спокойно!» А у верхушки башни прямо в воздухе висел корабль!"
+    }
+  }
+}
